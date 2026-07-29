@@ -1,0 +1,42 @@
+<div class="register-container">
+
+    <div class="register-card">
+
+        <h1>Update Employee</h1>
+        <p>update details...!</p>
+
+        <div class="form-grid">
+
+            <input type="text" placeholder="Enter Employee Name" [(ngModel)]="employee.name">
+
+            <input type="text" placeholder="Enter Gender" [(ngModel)]="employee.gender">
+
+            <input type="text" placeholder="Enter Department" [(ngModel)]="employee.dep">
+
+            <input type="text" placeholder="Enter Address" [(ngModel)]="employee.address">
+
+            <input type="text" [(ngModel)]="employee.dob">
+
+            <input type="email" placeholder="Enter Email" [(ngModel)]="employee.email">
+
+            <input type="text" placeholder="Enter Mobile Number" [(ngModel)]="employee.mobileNo">
+
+        </div>
+
+        <div class="image-preview">
+            <img [src]="imagePreview ? imagePreview : 'https://employee-crud-backend-183m.onrender.com/employee/get/' + employee.profilePicture"
+                class="profile-preview">
+        </div>
+
+        <div class="upload-section">
+            <label>Upload Profile Picture</label>
+            <input type="file" (change)="onFileChange($event)">
+        </div>
+
+        <button class="register-btn" (click)="updateEmployee()">
+            update Employee
+        </button>
+
+    </div>
+
+</div>

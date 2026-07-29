@@ -1,0 +1,56 @@
+<div class="page">
+
+    <h1 class="title">Employee List</h1>
+
+    <div class="table-wrapper">
+        <table class="employee-table">
+            <tr>
+                <th>Id</th>
+                <th>Name</th>
+                <th>Gender</th>
+                <th>Email</th>
+                <th>Date of Birth</th>
+                <th>Mobile No</th>
+                <th>Address</th>
+                <th>Department</th>
+                <th>Salary</th>
+                <th>Profile Picture</th>
+                <th>Action</th>
+            </tr>
+
+            @for (emp of employees; track emp.id) {
+            <tr>
+                <td data-label="Id">{{emp.id}}</td>
+                <td data-label="Name">{{emp.name}}</td>
+                <td data-label="Gender">{{emp.gender}}</td>
+                <td data-label="Email">{{emp.email}}</td>
+                <td data-label="Date of Birth">{{emp.dob}}</td>
+                <td data-label="Mobile No">{{emp.mobileNo}}</td>
+                <td data-label="Address">{{emp.address}}</td>
+                <td data-label="Department">{{emp.dep}}</td>
+                <td data-label="Salary">{{emp.salary}}</td>
+                <td data-label="Profile Picture">
+    <img src="https://employee-crud-backend-183m.onrender.com/employee/get/{{emp.profilePicture}}" 
+         alt="ProfileImage"
+         class="profile-img">
+</td>
+                <td data-label="Action" class="action-cell">
+                    <a (click)="goToUpdatePage(emp.id)" class="update-link">
+                        Update
+                    </a>
+                    <a (click)="deleteEmployee(emp.id)" class="delete-link">
+                        Delete
+                    </a>
+                </td>
+            </tr>
+            }
+
+        </table>
+    </div>
+
+    <div class="pagination">
+        <button (click)="previousPage()" [disabled]="page===0">Previous</button>
+        <button (click)="nextPage()" [disabled]="page===totalPages-1">Next</button>
+    </div>
+
+</div>

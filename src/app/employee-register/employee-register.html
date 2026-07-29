@@ -1,0 +1,44 @@
+<div class="register-container">
+
+    <div class="register-card">
+
+        <h1>Register Employee</h1>
+        <p>Add a new employee to the organization</p>
+
+        <div class="form-grid">
+
+            <input type="text" placeholder="Enter Employee Name" [(ngModel)]="employee.name">
+
+            <input type="text" placeholder="Enter Gender" [(ngModel)]="employee.gender">
+
+            <input type="text" placeholder="Enter Department" [(ngModel)]="employee.dep">
+
+            <input type="text" placeholder="Enter Address" [(ngModel)]="employee.address">
+
+            <input type="text" placeholder="Enter date of birth" [(ngModel)]="employee.dob">
+
+            <input type="email" placeholder="Enter Email" [(ngModel)]="employee.email">
+
+            <input type="text" placeholder="Enter Mobile Number" [(ngModel)]="employee.mobileNo">
+
+            <input type="number" placeholder="Enter Salary" min="0" [(ngModel)]="employee.salary">
+
+        </div>
+
+        @if (imagePreview) {
+        <div class="image-preview">
+            <img [src]="imagePreview" alt="Profile Preview">
+        </div>
+        }
+        <div class="upload-section">
+            <label>Upload Profile Picture</label>
+            <input type="file" (change)="onFileChange($event)">
+        </div>
+
+        <button class="register-btn" (click)="saveEmployee()">
+            Register Employee
+        </button>
+
+    </div>
+
+</div>

@@ -1,0 +1,373 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+/* ================= REGISTER CONTAINER ================= */
+
+.register-container {
+    min-height: 100vh;
+
+    margin-top: 80px;
+
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.45),
+            rgba(0, 0, 0, 0.45)),
+        url('https://images.unsplash.com/photo-1552664730-d307ca884978');
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 40px;
+}
+
+/* ================= REGISTER CARD ================= */
+
+.register-card {
+
+    width: 900px;
+
+    background: rgba(255, 255, 255, 0.95);
+
+    backdrop-filter: blur(10px);
+
+    border-radius: 25px;
+
+    padding: 40px;
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.2);
+
+    animation: cardFade 1s ease;
+}
+
+@keyframes cardFade {
+
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ================= HEADING ================= */
+
+.register-card h1 {
+
+    text-align: center;
+
+    font-size: 42px;
+
+    font-weight: 700;
+
+    margin-bottom: 10px;
+
+    background:
+        linear-gradient(90deg,
+            #0066ff,
+            #00bcd4,
+            #0066ff);
+
+    background-size: 200% auto;
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    animation:
+        gradientMove 3s linear infinite,
+        floatText 3s ease-in-out infinite;
+}
+
+@keyframes gradientMove {
+
+    0% {
+        background-position: 0% center;
+    }
+
+    100% {
+        background-position: 200% center;
+    }
+}
+
+@keyframes floatText {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+/* ================= PARAGRAPH ================= */
+
+.register-card p {
+
+    width: max-content;
+
+    margin: 0 auto 30px;
+
+    overflow: hidden;
+
+    white-space: nowrap;
+
+    border-right: 2px solid #00bcd4;
+
+    color: #666;
+
+    font-size: 16px;
+
+    animation:
+        typing 5s steps(40, end) infinite,
+        blink .8s infinite;
+}
+
+@keyframes typing {
+
+    0% {
+        width: 0;
+    }
+
+    50% {
+        width: 100%;
+    }
+
+    100% {
+        width: 0;
+    }
+}
+
+@keyframes blink {
+
+    50% {
+        border-color: transparent;
+    }
+}
+
+/* ================= FORM GRID ================= */
+
+.form-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 20px;
+}
+
+/* ================= INPUTS ================= */
+
+.form-grid input {
+
+    padding: 15px;
+
+    border: 1px solid #ddd;
+
+    border-radius: 12px;
+
+    font-size: 20px;
+
+    font-weight: 500;
+    outline: none;
+
+    transition: 0.3s;
+
+    background: #fff;
+}
+
+.form-grid input:focus {
+
+    border-color: #00bcd4;
+
+    box-shadow:
+        0 0 15px rgba(0, 188, 212, 0.3);
+
+    transform: scale(1.02);
+}
+
+/* ================= FILE UPLOAD ================= */
+
+.upload-section {
+
+    margin-top: 25px;
+}
+
+.upload-section label {
+
+    display: block;
+
+    margin-bottom: 10px;
+
+    font-weight: 600;
+
+    color: #333;
+}
+
+.upload-section input {
+
+    width: 100%;
+
+    padding: 10px;
+}
+
+/* ================= BUTTON ================= */
+
+.register-btn {
+
+    width: 100%;
+
+    margin-top: 30px;
+
+    padding: 15px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    background:
+        linear-gradient(135deg,
+            #0066ff,
+            #00bcd4);
+
+    color: white;
+
+    font-size: 18px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.4s;
+}
+
+.register-btn:hover {
+
+    transform:
+        translateY(-5px);
+
+    box-shadow:
+        0 10px 25px rgba(0, 102, 255, 0.4);
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:768px) {
+
+    .register-container {
+        margin-top: 75px;
+        padding: 20px;
+        background-attachment: scroll;
+    }
+
+    .register-card {
+
+        width: 100%;
+        max-width: 600px;
+
+        padding: 25px;
+    }
+
+    .form-grid {
+
+        grid-template-columns: 1fr;
+    }
+
+    .register-card h1 {
+
+        font-size: 32px;
+    }
+
+    .register-card p {
+
+        font-size: 14px;
+        white-space: normal;
+        border-right: none;
+        animation: none;
+        width: 100%;
+        text-align: center;
+    }
+}
+
+@media(max-width:480px) {
+
+    .register-container {
+        padding: 12px;
+    }
+
+    .register-card {
+        padding: 18px;
+        border-radius: 16px;
+    }
+
+    .register-card h1 {
+        font-size: 26px;
+    }
+
+    .form-grid input {
+        padding: 12px;
+        font-size: 16px;
+    }
+
+    .register-btn {
+        font-size: 16px;
+        padding: 13px;
+    }
+
+    .profile-preview,
+    .image-preview img {
+        width: 100px;
+        height: 100px;
+    }
+}
+
+/*----------IMAGE PREVIEW-------*/
+.profile-preview {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    object-position: center;
+
+    display: block;
+    margin: 20px 0;
+
+    border: 4px solid #fff;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+
+    cursor: pointer;
+    transition: all 0.4s ease;
+}
+
+.profile-preview:hover {
+    transform: scale(1.2);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+}
+
+.image-preview {
+    margin: 20px 0;
+    text-align: center;
+}
+
+.image-preview img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid #ddd;
+}
